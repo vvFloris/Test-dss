@@ -1,25 +1,24 @@
-/* STEP 3: DESIGN. Change the variables first, then look at the page. */
 
 :root {
-  /* Fonts: the names must match the embed code in index.html */
-  --font-heading: "Fraunces", serif;
-  --font-body: "Inter", sans-serif;
+  /* Fonts */
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
 
-  /* Colors: one background, one text color, one accent */
-  --bg: #fbf8f3;
-  --text: #1c1c1c;
-  --accent: #c8421f;
+  /* Colors */
+  --bg: #F4F4F0;
+  --text: #111827;
+  --accent: #2563EB;
 
   /* Type */
   --size-base: 1.125rem;
-  --line-height: 1.6;
+  --line-height: 1.7;
 
   /* Grid */
-  --columns: 12;
-  --gap: 1.5rem;
-  --margin: 1.5rem;
-  --content-start: 3;   /* content begins in this column */
-  --content-span: 8;    /* and spans this many columns */
+  --columns: 10;
+  --gap: 2rem;
+  --margin: 3rem;
+  --content-start: 2;
+  --content-span: 7;
 }
 
 * { box-sizing: border-box; }
@@ -47,8 +46,16 @@ header > *, main > *, footer > * {
   grid-column: var(--content-start) / span var(--content-span);
 }
 
-header { padding-top: 4rem; padding-bottom: 1rem; }
-footer { padding-top: 3rem; padding-bottom: 3rem; font-size: 0.9rem; }
+header {
+  padding-top: 5rem;
+  padding-bottom: 1.5rem;
+}
+
+footer {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  font-size: 0.9rem;
+}
 
 /* Headings */
 h1, h2 {
@@ -56,30 +63,62 @@ h1, h2 {
   line-height: 1.1;
 }
 
-h1 { font-size: 3.5rem; margin: 0 0 0.5rem; }
-h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; color: var(--accent); }
+h1 {
+  font-size: 4.5rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  margin: 0 0 1rem;
+}
 
-.lead { font-size: 1.35rem; margin: 0; }
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 2.5rem 0 0.75rem;
+  color: var(--accent);
+}
 
-p { max-width: 65ch; margin: 0 0 1rem; }
+.lead {
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+p {
+  max-width: 65ch;
+  margin: 0 0 1rem;
+}
+
 a { color: var(--accent); }
 img { max-width: 100%; height: auto; }
 
 /* CV: dates in a narrow column, text in a wide one */
 .cv dl {
   display: grid;
-  grid-template-columns: 8rem 1fr;
+  grid-template-columns: 9rem 1fr;
   column-gap: var(--gap);
-  row-gap: 0.5rem;
+  row-gap: 0.75rem;
   margin: 0;
 }
+
 .cv dt { font-weight: 600; }
 .cv dd { margin: 0; }
 
 /* Small screens: use the full width */
 @media (max-width: 700px) {
-  header > *, main > *, footer > * { grid-column: 1 / -1; }
+  :root {
+    --margin: 1.5rem;
+    --gap: 1rem;
+  }
+
+  header > *, main > *, footer > * {
+    grid-column: 1 / -1;
+  }
+
   h1 { font-size: 2.5rem; }
-  .cv dl { grid-template-columns: 1fr; row-gap: 0; }
+
+  .cv dl {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
   .cv dd { margin-bottom: 0.75rem; }
 }
