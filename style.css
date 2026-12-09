@@ -120,5 +120,17 @@ img { max-width: 100%; height: auto; }
     row-gap: 0;
   }
 
+  
+.profile-photo {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border-radius: 12px;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+
   .cv dd { margin-bottom: 0.75rem; }
 }
